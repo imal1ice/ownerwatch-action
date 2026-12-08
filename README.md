@@ -39,7 +39,7 @@ jobs:
 | `label` | repository name | Heading of the report. |
 | `rpc` | | RPC that allows `eth_call`, overriding the config (single-chain configs only). Multi-chain configs set `probe_rpc_url` per chain. |
 | `roles-from-logs` | `false` | Replay role grants from logs to list every current role holder. Slower; works keyless on Ethereum, Optimism, Arbitrum, Gnosis and Polygon. |
-| `fail-on-drift` | `true` | Fail the step on drift, a missing baseline or a disclosure mismatch. Set `false` to only report. A run that could not read the chain always fails. |
+| `fail-on-drift` | `true` | Fail the step on drift, a missing baseline or a disclosure mismatch. Set `false` to only report. A read that fails (a rate limit, a block the endpoint has not caught up to) is tried once more after 20 seconds; a run that still could not read the chain always fails. |
 | `disclosure` | | Path to a committed [ERC-8241](https://ethereum-magicians.org/t/erc-8241-protocol-control-disclosure/28343) control disclosure (JSON). Checked against chain state; the step fails on any mismatch or undisclosed power. Needs `rpc`. |
 | `disclosure-roles-from-logs` | `true` | Replay role grants so every role holder counts towards completeness. |
 | `badge` | | With `disclosure`: also write a [shields.io](https://shields.io/badges/endpoint-badge) endpoint-badge JSON to this path, so one step keeps the disclosure honest **and** emits a live status badge. Publish the file and embed it (below). Needs `version` ≥ `0.15.0`. |

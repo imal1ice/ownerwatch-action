@@ -97,7 +97,7 @@ runs:
         if [ -n "$RPC" ]; then args+=(--rpc "$RPC"); fi
         if [ "$ROLES_FROM_LOGS" = "true" ]; then args+=(--roles-from-logs); fi
         if [ -n "$LOGS_RPC" ]; then args+=(--logs-rpc "$LOGS_RPC"); fi
-        ownerwatch "${args[@]}" > "$report"
+        "$GITHUB_ACTION_PATH/run-with-retry.sh" "${args[@]}" > "$report"
         echo "report=$report" >> "$GITHUB_OUTPUT"
     - name: Compare with the committed baseline
       id: compare
@@ -137,10 +137,10 @@ runs:
           fi
         fi
         rc=0
-        out=$(ownerwatch "${args[@]}") || rc=$?
+        out=$("$GITHUB_ACTION_PATH/run-with-retry.sh" "${args[@]}") || rc=$?
         echo "$out"
         if [ $rc -ne 0 ] && [ $rc -ne 1 ]; then
-          # exit 2: the chain could not be read, which says nothing about the disclosure
+          # exit 2, twice: the chain could not be read, which says nothing about the disclosure
           echo "::error::The ERC-8241 check could not run (exit $rc). See the log above."
           exit "$rc"
         fi
